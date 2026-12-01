@@ -30,6 +30,26 @@ sudo modprobe sprdwl_ng
 sudo ./rebuild -b s905l3-cm211 -k 6.18.y
 ```
 
+### 使用 GitHub Actions 构建 Trixie 镜像
+
+在本仓库的 Actions 中启用工作流，打开 `Build Armbian arm64 server image`，
+点击 `Run workflow`，分支选择包含本配置的 `main`，设置：
+
+| 参数 | 值 |
+| --- | --- |
+| `set_release` | `trixie` |
+| `armbian_board` | `s905l3-cm211` |
+| `armbian_kernel` | `6.18.y` |
+| `kernel_repo` | `ophub/kernel` |
+| `kernel_usage` | `stable` |
+| `armbian_fstype` | `ext4` |
+| `armbian_edition` | `server` |
+| `config_board` | `odroidn2`（保留默认值，用于构建基础镜像） |
+
+其余参数保留默认值。该工作流使用本仓库的本地 action 打包，以包含本配置。
+构建成功后，在本仓库 Releases 中下载文件名包含 `s905l3-cm211` 和 `trixie`
+的 `.img.gz` 文件；`-trunk_` 基础镜像不是供盒子直接使用的成品。
+
 ## 应用到已安装的系统
 
 把本目录的两个 `.conf` 文件复制到盒子上的对应路径：
